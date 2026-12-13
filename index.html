@@ -3,150 +3,208 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Marcador en Vivo - Krypt of Souls</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <title>Scoreboard Studio · Colores y Logos PNG</title>
   <style>
     :root {
-      --bg-main: #050505;
-      --bg-panel: #0c0c0e;
-      --bg-card: #141417;
-      --border: #2a2a30;
-      --accent: #ffffff;
-      --accent-soft: rgba(255, 255, 255, 0.08);
-      --text: #f5f5f7;
-      --muted: #9a9aa3;
+      --bg-dark: #07090d;
+      --bg-card: #11161f;
+      --bg-panel: #0c1017;
+      --bar-bg: #080c12;
+      --accent: #00e5ff;
+      --accent-2: #0ea5e9;
+      --gold: #ffd166;
+      --text: #f5f7fa;
+      --muted: #9aa7b8;
+      --border: rgba(0, 229, 255, 0.35);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
-      font-family: 'Inter', sans-serif;
-      background: var(--bg-main);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: transparent;
       color: var(--text);
-      padding: 20px;
+      min-height: 100vh;
     }
 
-    body.overlay-mode {
+    body.is-overlay {
       background: transparent !important;
-      padding: 0;
       overflow: hidden;
     }
 
-    .container {
-      max-width: 1100px;
+    .overlay-wrap {
+      display: none;
+      width: 1920px;
+      height: 1080px;
+      padding: 32px 52px;
+    }
+
+    body.is-overlay .overlay-wrap {
+      display: block;
+    }
+
+    body.is-overlay .panel-wrap {
+      display: none;
+    }
+
+    .bar {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      gap: 12px;
+      max-width: 1420px;
+      margin: 0 auto;
+      background: linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--bar-bg) 96%, transparent),
+        color-mix(in srgb, var(--accent) 14%, var(--bar-bg)),
+        color-mix(in srgb, var(--bar-bg) 96%, transparent)
+      );
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 35%, transparent);
+      border-radius: 10px;
+      padding: 10px 18px;
+    }
+
+    .side {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 6px;
+      padding: 8px 16px;
+      min-width: 0;
+    }
+
+    .side.right {
+      flex-direction: row-reverse;
+      text-align: right;
+    }
+
+    .logo-slot {
+      width: 54px;
+      height: 54px;
+      flex-shrink: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-slot.has-img {
+      display: flex;
+    }
+
+    .logo-slot img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.75));
+    }
+
+    .side-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .side-tag {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .side-name {
+      font-size: 28px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .side-score {
+      font-size: 44px;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--accent);
+      min-width: 52px;
+      text-align: center;
+      text-shadow: 0 0 14px color-mix(in srgb, var(--accent) 55%, transparent);
+    }
+
+    .center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0 18px;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      min-width: 210px;
+      gap: 3px;
+    }
+
+    .period {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .clock {
+      font-family: Consolas, monospace;
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .sub {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    .panel-wrap {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, color-mix(in srgb, var(--accent) 16%, var(--bg-card)) 0%, var(--bg-dark) 72%);
+      padding: 24px;
+    }
+
+    .panel {
+      max-width: 1060px;
       margin: 0 auto;
     }
 
     .header {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
-      margin-bottom: 18px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .brand {
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 1.4rem;
-      letter-spacing: 1px;
-      color: var(--accent);
-      text-transform: uppercase;
-    }
-
-    .btn {
-      background: var(--bg-card);
-      color: var(--text);
+      background: var(--bg-panel);
       border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.15s ease;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
     }
 
-    .btn:hover { border-color: var(--accent); color: var(--accent); }
-    .btn-primary {
-      background: #ffffff;
-      color: #050505;
-      border-color: #ffffff;
-    }
-    .btn-primary:hover { background: #dcdce0; color: #050505; border-color: #dcdce0; }
-
-    .preview-box {
-      background: #09090b;
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-      padding: 24px;
-      margin-bottom: 20px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 150px;
+    .header h1 {
+      font-size: 20px;
+      color: var(--accent);
     }
 
-    /* MARCADOR NEGRO */
-    .scoreboard {
-      display: flex;
-      align-items: stretch;
-      background: linear-gradient(90deg, #050506 0%, #121215 50%, #050506 100%);
-      border: 1.5px solid #3c3c44;
-      box-shadow: 0 0 24px var(--accent-soft);
-      border-radius: 8px;
-      overflow: hidden;
-      font-family: 'Chakra Petch', sans-serif;
-      min-height: 68px;
-      width: 100%;
-      max-width: 960px;
+    .header p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 3px;
     }
 
-    .player-side {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 16px;
-      gap: 12px;
-    }
-
-    .player-side.p2 { flex-direction: row-reverse; text-align: right; }
-
-    .p-meta { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.8px; text-transform: uppercase; }
-    .p-name { font-size: 1.35rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: #ffffff; }
-
-    .p-score {
-      background: #17171b;
-      border: 1px solid #45454f;
-      color: #ffffff;
-      font-size: 1.7rem;
-      font-weight: 700;
-      min-width: 48px;
-      text-align: center;
-      padding: 4px 10px;
-      border-radius: 6px;
-    }
-
-    .center-info {
-      background: #040405;
-      border-left: 1px solid var(--border);
-      border-right: 1px solid var(--border);
-      padding: 8px 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      min-width: 130px;
-      text-align: center;
-    }
-
-    .format-badge { font-size: 1rem; font-weight: 700; color: #ffffff; }
-    .stage-text { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; margin-top: 2px; }
-
-    /* CONTROLES */
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -154,299 +212,600 @@
       margin-bottom: 16px;
     }
 
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
     .card {
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-    }
-
-    .card h3 {
-      font-size: 0.95rem;
-      color: var(--accent);
-      text-transform: uppercase;
-      margin-bottom: 12px;
-      letter-spacing: 0.6px;
-    }
-
-    .field { margin-bottom: 10px; }
-    .field label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
-    .field input, .field select {
-      width: 100%;
       background: var(--bg-card);
       border: 1px solid var(--border);
-      color: var(--text);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      margin-top: 10px;
+    }
+
+    label:first-child,
+    .grid-3 label:first-child {
+      margin-top: 0;
+    }
+
+    input[type="text"],
+    input[type="file"],
+    select {
+      width: 100%;
       padding: 8px 10px;
       border-radius: 6px;
-      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      background: var(--bg-dark);
+      color: var(--text);
+      font-size: 13px;
     }
 
-    .score-controls {
+    input[type="color"] {
+      width: 100%;
+      height: 38px;
+      padding: 3px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-dark);
+      cursor: pointer;
+    }
+
+    .score-row {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
-      margin-top: 8px;
+      margin-top: 14px;
     }
 
-    .score-num { font-size: 1.3rem; font-weight: 700; min-width: 32px; text-align: center; }
+    .score-num {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--accent);
+      min-width: 48px;
+      text-align: center;
+    }
 
-    .actions-bar {
+    .thumb-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      background: var(--bg-dark);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .thumb-preview {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 4px;
+    }
+
+    .btns {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
     }
 
-    .link-box {
-      flex: 1;
-      min-width: 240px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 8px 10px;
+    button {
+      cursor: pointer;
+      border: none;
       border-radius: 6px;
-      font-size: 0.82rem;
+      padding: 8px 12px;
+      font-weight: 700;
+      font-size: 12px;
     }
 
-    body.overlay-mode .control-ui { display: none !important; }
+    .btn-main {
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      color: #041018;
+    }
+
+    .btn-sec {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-gold {
+      background: rgba(255, 209, 102, 0.16);
+      color: var(--gold);
+      border: 1px solid rgba(255, 209, 102, 0.45);
+    }
+
+    .url-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: var(--bg-dark);
+      border: 1px dashed var(--border);
+      border-radius: 6px;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      color: var(--accent);
+      word-break: break-all;
+    }
+
+    .status-note {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="header control-ui">
-      <div class="brand">Krypt Overlay // Panel de Marcador</div>
-      <div class="actions-bar">
-        <button class="btn" onclick="swapPlayers()">Intercambiar P1 / P2</button>
-        <button class="btn" onclick="resetScores()">Resetear Puntos</button>
+  <div class="overlay-wrap">
+    <div class="bar">
+      <div class="side">
+        <div class="logo-slot" id="ovLogo1Slot">
+          <img id="ovLogo1" alt="" />
+        </div>
+        <div class="side-meta">
+          <div class="side-tag" id="ovTag1">HOME</div>
+          <div class="side-name" id="ovName1">EQUIPO 1</div>
+        </div>
+        <div class="side-score" id="ovScore1">0</div>
+      </div>
+
+      <div class="center">
+        <div class="period" id="ovPeriod">FT3</div>
+        <div class="clock" id="ovClock">00:00</div>
+        <div class="sub" id="ovSub">MARCADOR WEB</div>
+      </div>
+
+      <div class="side right">
+        <div class="logo-slot" id="ovLogo2Slot">
+          <img id="ovLogo2" alt="" />
+        </div>
+        <div class="side-meta">
+          <div class="side-tag" id="ovTag2">AWAY</div>
+          <div class="side-name" id="ovName2">EQUIPO 2</div>
+        </div>
+        <div class="side-score" id="ovScore2">0</div>
       </div>
     </div>
+  </div>
 
-    <div class="preview-box" id="previewBox">
-      <div class="scoreboard" id="scoreboard">
-        <div class="player-side p1">
-          <div>
-            <div class="p-meta" id="viewP1Meta">KRYPT • CHILE</div>
-            <div class="p-name" id="viewP1Name">JUGADOR 1</div>
+  <div class="panel-wrap">
+    <div class="panel">
+      <div class="header">
+        <div>
+          <h1>Scoreboard Studio · Colores y Logos PNG</h1>
+          <p>Paletas múltiples, color de fondo/programa, swap de lados y logos PNG opcionales</p>
+        </div>
+        <div class="btns" style="margin-top: 0;">
+          <button class="btn-main" type="button" onclick="openOverlay()">Abrir Overlay</button>
+          <button class="btn-sec" type="button" onclick="swapSides()">Swap Lados</button>
+          <button class="btn-gold" type="button" onclick="resetScores()">Resetear Puntos</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Lado Izquierdo (Home)</h2>
+          <label for="inTag1">Etiqueta / Clan</label>
+          <input id="inTag1" type="text" value="HOME" oninput="syncState()" />
+          <label for="inName1">Nombre</label>
+          <input id="inName1" type="text" value="EQUIPO 1" oninput="syncState()" />
+
+          <div class="score-row">
+            <button class="btn-sec" type="button" onclick="addScore(1, -1)">-1</button>
+            <div class="score-num" id="pScore1">0</div>
+            <div class="btns" style="margin-top: 0;">
+              <button class="btn-main" type="button" onclick="addScore(1, 1)">+1</button>
+              <button class="btn-sec" type="button" onclick="addScore(1, 2)">+2</button>
+            </div>
           </div>
-          <div class="p-score" id="viewP1Score">0</div>
-        </div>
 
-        <div class="center-info">
-          <div class="format-badge" id="viewFormat">FT3</div>
-          <div class="stage-text" id="viewStage">PARTIDA</div>
-        </div>
-
-        <div class="player-side p2">
-          <div>
-            <div class="p-meta" id="viewP2Meta">LATAM</div>
-            <div class="p-name" id="viewP2Name">JUGADOR 2</div>
+          <label for="fileLogo1">Logo Izquierdo (PNG opcional)</label>
+          <input id="fileLogo1" type="file" accept="image/png,image/*" onchange="handleFile(event, 'logo1')" />
+          <div class="thumb-row">
+            <img id="prevLogo1" class="thumb-preview" alt="" />
+            <button class="btn-sec" type="button" onclick="clearMedia('logo1')">Quitar Logo</button>
           </div>
-          <div class="p-score" id="viewP2Score">0</div>
+        </div>
+
+        <div class="card">
+          <h2>Lado Derecho (Away)</h2>
+          <label for="inTag2">Etiqueta / Clan</label>
+          <input id="inTag2" type="text" value="AWAY" oninput="syncState()" />
+          <label for="inName2">Nombre</label>
+          <input id="inName2" type="text" value="EQUIPO 2" oninput="syncState()" />
+
+          <div class="score-row">
+            <button class="btn-sec" type="button" onclick="addScore(2, -1)">-1</button>
+            <div class="score-num" id="pScore2">0</div>
+            <div class="btns" style="margin-top: 0;">
+              <button class="btn-main" type="button" onclick="addScore(2, 1)">+1</button>
+              <button class="btn-sec" type="button" onclick="addScore(2, 2)">+2</button>
+            </div>
+          </div>
+
+          <label for="fileLogo2">Logo Derecho (PNG opcional)</label>
+          <input id="fileLogo2" type="file" accept="image/png,image/*" onchange="handleFile(event, 'logo2')" />
+          <div class="thumb-row">
+            <img id="prevLogo2" class="thumb-preview" alt="" />
+            <button class="btn-sec" type="button" onclick="clearMedia('logo2')">Quitar Logo</button>
+          </div>
         </div>
       </div>
-    </div>
 
-    <div class="grid-2 control-ui">
       <div class="card">
-        <h3>Jugador 1</h3>
-        <div class="field">
-          <label>Nombre / Tag</label>
-          <input type="text" id="p1Name" placeholder="Ej: Gamotto" oninput="updateState()" />
+        <h2>Ronda, Reloj y Paleta de Colores</h2>
+        <div class="grid-3">
+          <div>
+            <label for="inPeriod">Ronda / Formato</label>
+            <input id="inPeriod" type="text" value="FT3" oninput="syncState()" />
+          </div>
+          <div>
+            <label for="inClock">Reloj / Marcador Tiempo</label>
+            <input id="inClock" type="text" value="00:00" oninput="syncState()" />
+          </div>
+          <div>
+            <label for="inSub">Subtítulo / Sala</label>
+            <input id="inSub" type="text" value="MARCADOR WEB" oninput="syncState()" />
+          </div>
         </div>
-        <div class="field">
-          <label>Clan / País</label>
-          <input type="text" id="p1Meta" placeholder="Ej: KRYPT • CHILE" oninput="updateState()" />
-        </div>
-        <div class="score-controls">
-          <button class="btn" onclick="changeScore('p1', -1)">-1</button>
-          <span class="score-num" id="ctrlP1Score">0</span>
-          <button class="btn btn-primary" onclick="changeScore('p1', 1)">+1</button>
-        </div>
-      </div>
 
-      <div class="card">
-        <h3>Jugador 2</h3>
-        <div class="field">
-          <label>Nombre / Tag</label>
-          <input type="text" id="p2Name" placeholder="Ej: Flopa" oninput="updateState()" />
+        <div class="grid-3" style="margin-top: 12px;">
+          <div>
+            <label for="presetTheme">Paleta Rápida</label>
+            <select id="presetTheme" onchange="applyPreset()">
+              <option value="custom">Personalizado</option>
+              <option value="cyan" selected>Negro + Turquesa</option>
+              <option value="gold">Negro + Dorado</option>
+              <option value="orange">Negro + Naranja</option>
+              <option value="blue">Negro + Azul Eléctrico</option>
+              <option value="purple">Negro + Morado</option>
+              <option value="fuchsia">Negro + Fucsia</option>
+            </select>
+          </div>
+          <div>
+            <label for="bgTheme">Fondo del Programa / Barra</label>
+            <select id="bgTheme" onchange="applyBgPreset()">
+              <option value="custom">Fondo Personalizado</option>
+              <option value="black" selected>Negro Profundo</option>
+              <option value="navy">Azul Noche</option>
+              <option value="plum">Morado Oscuro</option>
+              <option value="ember">Naranja / Carbón Oscuro</option>
+            </select>
+          </div>
+          <div>
+            <label for="colBg">Color de Fondo (Programa)</label>
+            <input id="colBg" type="color" value="#07090d" oninput="onColorPick(true)" />
+          </div>
         </div>
-        <div class="field">
-          <label>Clan / País</label>
-          <input type="text" id="p2Meta" placeholder="Ej: KRYPT • CHILE" oninput="updateState()" />
-        </div>
-        <div class="score-controls">
-          <button class="btn" onclick="changeScore('p2', -1)">-1</button>
-          <span class="score-num" id="ctrlP2Score">0</span>
-          <button class="btn btn-primary" onclick="changeScore('p2', 1)">+1</button>
-        </div>
-      </div>
-    </div>
 
-    <div class="card control-ui" style="margin-bottom: 16px;">
-      <h3>Datos del Enfrentamiento</h3>
-      <div class="grid-2" style="margin-bottom: 0;">
-        <div class="field">
-          <label>Formato</label>
-          <select id="matchFormat" onchange="updateState()">
-            <option value="FT3">FT3</option>
-            <option value="FT5">FT5</option>
-            <option value="FT10">FT10</option>
-            <option value="BO3">BO3</option>
-            <option value="BO5">BO5</option>
-          </select>
+        <div class="grid-2" style="margin-top: 12px; margin-bottom: 0;">
+          <div>
+            <label for="colAccent">Color Principal (Puntaje / Borde)</label>
+            <input id="colAccent" type="color" value="#00e5ff" oninput="onColorPick(false)" />
+          </div>
+          <div>
+            <label for="colGold">Color Secundario (Etiqueta / Ronda)</label>
+            <input id="colGold" type="color" value="#ffd166" oninput="onColorPick(false)" />
+          </div>
         </div>
-        <div class="field">
-          <label>Etapa / Ronda</label>
-          <input type="text" id="matchStage" placeholder="Ej: Partida / Winners / Grand Finals" oninput="updateState()" />
-        </div>
-      </div>
-    </div>
 
-    <div class="card control-ui">
-      <h3>Enlace limpio para OBS (Fondo Transparente)</h3>
-      <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 10px;">
-        Copia este enlace y ponlo en OBS en <strong>Fuente de Navegador</strong> (1920x1080).
-      </p>
-      <div class="actions-bar">
-        <input type="text" class="link-box" id="overlayUrl" readonly />
-        <button class="btn btn-primary" onclick="copyOverlayUrl()">Copiar enlace OBS</button>
+        <label>URL limpia para OBS / vMix</label>
+        <div class="url-box" id="urlPreview"></div>
+        <div class="status-note" id="copyStatus">Pega esta URL tal cual en tu fuente de Navegador en OBS/vMix.</div>
+        <div class="btns">
+          <button class="btn-sec" type="button" onclick="copyUrl()">Copiar URL del Overlay</button>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = 'krypt_scoreboard_state_v1';
-    const CHANNEL_NAME = 'krypt_scoreboard_channel_v1';
-    const channel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel(CHANNEL_NAME) : null;
+    const KEY = "scoreboard_studio_v5";
+    const CHAN = "scoreboard_studio_chan_v5";
+    const isOverlay = new URLSearchParams(window.location.search).get("overlay") === "1";
+    if (isOverlay) document.body.classList.add("is-overlay");
 
-    const defaultState = {
-      p1Name: 'JUGADOR 1',
-      p1Meta: 'KRYPT • CHILE',
-      p1Score: 0,
-      p2Name: 'JUGADOR 2',
-      p2Meta: 'LATAM',
-      p2Score: 0,
-      format: 'FT3',
-      stage: 'PARTIDA'
+    const presets = {
+      cyan: { accent: "#00e5ff", accent2: "#0ea5e9", gold: "#ffd166" },
+      gold: { accent: "#fbbf24", accent2: "#d97706", gold: "#fef08a" },
+      orange: { accent: "#ff7a00", accent2: "#ea580c", gold: "#ffd166" },
+      blue: { accent: "#2979ff", accent2: "#1d4ed8", gold: "#7dd3fc" },
+      purple: { accent: "#a855f7", accent2: "#7e22ce", gold: "#e9d5ff" },
+      fuchsia: { accent: "#ff2a85", accent2: "#db2777", gold: "#fbcfe8" }
     };
 
-    let state = loadState();
+    const bgPresets = {
+      black: { dark: "#07090d", card: "#11161f", panel: "#0c1017", bar: "#080c12" },
+      navy: { dark: "#061727", card: "#0c2238", panel: "#091826", bar: "#071a2c" },
+      plum: { dark: "#12081c", card: "#1f1030", panel: "#170b24", bar: "#150922" },
+      ember: { dark: "#170c06", card: "#28150b", panel: "#1e1008", bar: "#1c0e07" }
+    };
 
-    function loadState() {
+    const defaults = {
+      tag1: "HOME",
+      name1: "EQUIPO 1",
+      score1: 0,
+      logo1: "",
+      tag2: "AWAY",
+      name2: "EQUIPO 2",
+      score2: 0,
+      logo2: "",
+      period: "FT3",
+      clock: "00:00",
+      sub: "MARCADOR WEB",
+      accent: "#00e5ff",
+      accent2: "#0ea5e9",
+      gold: "#ffd166",
+      bgDark: "#07090d",
+      bgCard: "#11161f",
+      bgPanel: "#0c1017",
+      barBg: "#080c12"
+    };
+
+    let ch = null;
+    try {
+      if ("BroadcastChannel" in window) {
+        ch = new BroadcastChannel(CHAN);
+        ch.onmessage = (e) => {
+          if (e.data) render(e.data);
+        };
+      }
+    } catch (_) {}
+
+    function load() {
+      let data = { ...defaults };
       try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        return { ...defaultState, ...(saved || {}) };
-      } catch {
-        return { ...defaultState };
+        const raw = localStorage.getItem(KEY);
+        if (raw) data = { ...data, ...JSON.parse(raw) };
+      } catch (_) {}
+      return data;
+    }
+
+    function buildUrl() {
+      const base = window.location.href.split("?")[0];
+      return `${base}?overlay=1`;
+    }
+
+    function applyColors(s) {
+      document.documentElement.style.setProperty("--accent", s.accent || "#00e5ff");
+      document.documentElement.style.setProperty("--accent-2", s.accent2 || s.accent || "#0ea5e9");
+      document.documentElement.style.setProperty("--gold", s.gold || "#ffd166");
+      document.documentElement.style.setProperty("--bg-dark", s.bgDark || "#07090d");
+      document.documentElement.style.setProperty("--bg-card", s.bgCard || "#11161f");
+      document.documentElement.style.setProperty("--bg-panel", s.bgPanel || "#0c1017");
+      document.documentElement.style.setProperty("--bar-bg", s.barBg || "#080c12");
+      document.documentElement.style.setProperty(
+        "--border",
+        `color-mix(in srgb, ${s.accent || "#00e5ff"} 35%, transparent)`
+      );
+    }
+
+    function setMediaSlot(slotId, imgId, src) {
+      const slot = document.getElementById(slotId);
+      const img = document.getElementById(imgId);
+      if (!slot || !img) return;
+      if (src) {
+        img.src = src;
+        slot.classList.add("has-img");
+      } else {
+        img.removeAttribute("src");
+        slot.classList.remove("has-img");
       }
     }
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      if (channel) {
-        channel.postMessage({ type: 'state_update', state });
+    function setPreviewImg(id, src) {
+      const img = document.getElementById(id);
+      if (!img) return;
+      if (src) img.src = src;
+      else img.removeAttribute("src");
+    }
+
+    function render(s) {
+      applyColors(s);
+      document.getElementById("ovTag1").textContent = s.tag1 || "HOME";
+      document.getElementById("ovName1").textContent = s.name1 || "EQUIPO 1";
+      document.getElementById("ovScore1").textContent = s.score1 ?? 0;
+      document.getElementById("ovTag2").textContent = s.tag2 || "AWAY";
+      document.getElementById("ovName2").textContent = s.name2 || "EQUIPO 2";
+      document.getElementById("ovScore2").textContent = s.score2 ?? 0;
+      document.getElementById("ovPeriod").textContent = s.period || "FT3";
+      document.getElementById("ovClock").textContent = s.clock || "00:00";
+      document.getElementById("ovSub").textContent = s.sub || "MARCADOR WEB";
+
+      setMediaSlot("ovLogo1Slot", "ovLogo1", s.logo1);
+      setMediaSlot("ovLogo2Slot", "ovLogo2", s.logo2);
+
+      const ps1 = document.getElementById("pScore1");
+      const ps2 = document.getElementById("pScore2");
+      if (ps1) ps1.textContent = s.score1 ?? 0;
+      if (ps2) ps2.textContent = s.score2 ?? 0;
+
+      const setIfIdle = (id, val) => {
+        const el = document.getElementById(id);
+        if (el && document.activeElement !== el) el.value = val;
+      };
+      setIfIdle("inTag1", s.tag1);
+      setIfIdle("inName1", s.name1);
+      setIfIdle("inTag2", s.tag2);
+      setIfIdle("inName2", s.name2);
+      setIfIdle("inPeriod", s.period);
+      setIfIdle("inClock", s.clock);
+      setIfIdle("inSub", s.sub);
+      setIfIdle("colBg", s.bgDark);
+      setIfIdle("colAccent", s.accent);
+      setIfIdle("colGold", s.gold);
+
+      setPreviewImg("prevLogo1", s.logo1);
+      setPreviewImg("prevLogo2", s.logo2);
+
+      const box = document.getElementById("urlPreview");
+      if (box) box.textContent = buildUrl();
+    }
+
+    function save(s) {
+      const status = document.getElementById("copyStatus");
+      try {
+        localStorage.setItem(KEY, JSON.stringify(s));
+      } catch (_) {
+        if (status) status.textContent = "Aviso: el PNG es muy pesado para guardar en el navegador; prueba con un logo más liviano.";
       }
+      if (ch) {
+        try { ch.postMessage(s); } catch (_) {}
+      }
+      render(s);
     }
 
-    function syncInputs() {
-      document.getElementById('p1Name').value = state.p1Name;
-      document.getElementById('p1Meta').value = state.p1Meta;
-      document.getElementById('p2Name').value = state.p2Name;
-      document.getElementById('p2Meta').value = state.p2Meta;
-      document.getElementById('matchFormat').value = state.format;
-      document.getElementById('matchStage').value = state.stage;
+    function syncState() {
+      const cur = load();
+      save({
+        ...cur,
+        tag1: document.getElementById("inTag1").value.trim().toUpperCase(),
+        name1: document.getElementById("inName1").value.trim() || "EQUIPO 1",
+        tag2: document.getElementById("inTag2").value.trim().toUpperCase(),
+        name2: document.getElementById("inName2").value.trim() || "EQUIPO 2",
+        period: document.getElementById("inPeriod").value.trim() || "FT3",
+        clock: document.getElementById("inClock").value.trim() || "00:00",
+        sub: document.getElementById("inSub").value.trim() || "MARCADOR WEB",
+        accent: document.getElementById("colAccent").value,
+        gold: document.getElementById("colGold").value,
+        bgDark: document.getElementById("colBg").value,
+        barBg: document.getElementById("colBg").value
+      });
     }
 
-    function render() {
-      document.getElementById('viewP1Name').textContent = state.p1Name || 'JUGADOR 1';
-      document.getElementById('viewP1Meta').textContent = state.p1Meta || '';
-      document.getElementById('viewP1Score').textContent = state.p1Score;
-      document.getElementById('ctrlP1Score').textContent = state.p1Score;
-
-      document.getElementById('viewP2Name').textContent = state.p2Name || 'JUGADOR 2';
-      document.getElementById('viewP2Meta').textContent = state.p2Meta || '';
-      document.getElementById('viewP2Score').textContent = state.p2Score;
-      document.getElementById('ctrlP2Score').textContent = state.p2Score;
-
-      document.getElementById('viewFormat').textContent = state.format;
-      document.getElementById('viewStage').textContent = state.stage || 'PARTIDA';
+    function handleFile(event, field) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const cur = load();
+        save({ ...cur, [field]: String(reader.result || "") });
+      };
+      reader.readAsDataURL(file);
     }
 
-    function updateState() {
-      state.p1Name = document.getElementById('p1Name').value;
-      state.p1Meta = document.getElementById('p1Meta').value;
-      state.p2Name = document.getElementById('p2Name').value;
-      state.p2Meta = document.getElementById('p2Meta').value;
-      state.format = document.getElementById('matchFormat').value;
-      state.stage = document.getElementById('matchStage').value;
-      saveState();
-      render();
+    function clearMedia(field) {
+      const cur = load();
+      save({ ...cur, [field]: "" });
+      const inp = document.getElementById(field === "logo1" ? "fileLogo1" : "fileLogo2");
+      if (inp) inp.value = "";
     }
 
-    function changeScore(player, delta) {
-      if (player === 'p1') state.p1Score = Math.max(0, state.p1Score + delta);
-      if (player === 'p2') state.p2Score = Math.max(0, state.p2Score + delta);
-      saveState();
-      render();
+    function applyPreset() {
+      const sel = document.getElementById("presetTheme").value;
+      if (!presets[sel]) return;
+      const cur = load();
+      save({
+        ...cur,
+        accent: presets[sel].accent,
+        accent2: presets[sel].accent2,
+        gold: presets[sel].gold
+      });
+    }
+
+    function applyBgPreset() {
+      const sel = document.getElementById("bgTheme").value;
+      if (!bgPresets[sel]) return;
+      const cur = load();
+      save({
+        ...cur,
+        bgDark: bgPresets[sel].dark,
+        bgCard: bgPresets[sel].card,
+        bgPanel: bgPresets[sel].panel,
+        barBg: bgPresets[sel].bar
+      });
+    }
+
+    function onColorPick(isBg) {
+      if (isBg) {
+        const bgSel = document.getElementById("bgTheme");
+        if (bgSel) bgSel.value = "custom";
+        const cur = load();
+        const picked = document.getElementById("colBg").value;
+        save({
+          ...cur,
+          bgDark: picked,
+          bgCard: `color-mix(in srgb, ${picked} 80%, #ffffff 7%)`,
+          bgPanel: `color-mix(in srgb, ${picked} 90%, #ffffff 4%)`,
+          barBg: picked
+        });
+        return;
+      }
+      const sel = document.getElementById("presetTheme");
+      if (sel) sel.value = "custom";
+      syncState();
+    }
+
+    function addScore(side, delta) {
+      const cur = load();
+      if (side === 1) cur.score1 = Math.max(0, (Number(cur.score1) || 0) + delta);
+      else cur.score2 = Math.max(0, (Number(cur.score2) || 0) + delta);
+      save(cur);
+    }
+
+    function swapSides() {
+      const cur = load();
+      save({
+        ...cur,
+        tag1: cur.tag2,
+        name1: cur.name2,
+        score1: cur.score2,
+        logo1: cur.logo2,
+        tag2: cur.tag1,
+        name2: cur.name1,
+        score2: cur.score1,
+        logo2: cur.logo1
+      });
     }
 
     function resetScores() {
-      state.p1Score = 0;
-      state.p2Score = 0;
-      saveState();
-      render();
+      const cur = load();
+      save({ ...cur, score1: 0, score2: 0 });
     }
 
-    function swapPlayers() {
-      [state.p1Name, state.p2Name] = [state.p2Name, state.p1Name];
-      [state.p1Meta, state.p2Meta] = [state.p2Meta, state.p1Meta];
-      [state.p1Score, state.p2Score] = [state.p2Score, state.p1Score];
-      syncInputs();
-      saveState();
-      render();
+    function openOverlay() {
+      window.open(buildUrl(), "_blank");
     }
 
-    function setOverlayUrl() {
-      const base = window.location.href.split('?')[0];
-      document.getElementById('overlayUrl').value = `${base}?overlay=1`;
+    function copyUrl() {
+      const u = buildUrl();
+      const status = document.getElementById("copyStatus");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(u)
+          .then(() => { if (status) status.textContent = "URL limpia copiada al portapapeles."; })
+          .catch(() => { if (status) status.textContent = "Cópiala directamente desde el recuadro de arriba."; });
+      }
     }
 
-    function copyOverlayUrl() {
-      const input = document.getElementById('overlayUrl');
-      input.select();
-      navigator.clipboard?.writeText(input.value);
-    }
-
-    if (channel) {
-      channel.onmessage = (event) => {
-        if (event.data?.type === 'state_update' && event.data.state) {
-          state = { ...defaultState, ...event.data.state };
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          syncInputs();
-          render();
-        }
-      };
-    }
-
-    window.addEventListener('storage', (e) => {
-      if (e.key === STORAGE_KEY) {
-        state = loadState();
-        syncInputs();
-        render();
+    window.addEventListener("storage", (e) => {
+      if (e.key === KEY && e.newValue) {
+        try { render(JSON.parse(e.newValue)); } catch (_) {}
       }
     });
 
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('overlay') === '1') {
-      document.body.classList.add('overlay-mode');
-      document.getElementById('previewBox').style.background = 'transparent';
-      document.getElementById('previewBox').style.border = 'none';
-      document.getElementById('previewBox').style.padding = '12px';
-    }
-
-    syncInputs();
-    setOverlayUrl();
-    render();
+    render(load());
   </script>
 </body>
 </html>
