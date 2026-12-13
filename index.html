@@ -448,5 +448,60 @@
     setOverlayUrl();
     render();
   </script>
+const KRYPT_STORAGE_KEY = 'krypt_marcador_sync_v1';
+const kryptCanal = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('krypt_marcador_canal') : null;
+let ultimoHashMarcador = '';
+
+function guardarMarcadorLocal(datos) {
+  try {
+    const texto = JSON.stringify(datos);
+    ultimoHashMarcador = texto;
+    localStorage.setItem(KRYPT_STORAGE_KEY, texto);
+  } catch (e) {}
+  if (kryptCanal) {
+    try {
+      kryptCanal.postMessage(datos);
+    } catch (e) {}
+  }
+}
+
+function aplicarMarcadorDesdeSync(datos) {
+  if (!datos) return;
+  try {
+    const texto = typeof datos === 'string' ? datos : JSON.stringify(datos);
+    if (texto === ultimoHashMarcador) return;
+    ultimoHashMarcador = texto;
+    const obj = typeof datos === 'string' ? JSON.parse(datos) : datos;
+
+    if (typeof state === 'object' && state !== null && typeof obj === 'object' && obj !== null) {
+      Object.assign(state, obj);
+    }
+    if (typeof syncInputs === 'function') syncInputs();
+    if (typeof setOverlayUrl === 'function') setOverlayUrl();
+    if (typeof render === 'function') render();
+  } catch (e) {}
+}
+
+if (kryptCanal) {
+  kryptCanal.onmessage = (event) => {
+    aplicarMarcadorDesdeSync(event.data);
+  };
+}
+
+window.addEventListener('storage', (event) => {
+  if (event.key === KRYPT_STORAGE_KEY && event.newValue) {
+    aplicarMarcadorDesdeSync(event.newValue);
+  }
+});
+
+setInterval(() => {
+  try {
+    const actual = localStorage.getItem(KRYPT_STORAGE_KEY);
+    if (actual) {
+      aplicarMarcadorDesdeSync(actual);
+    }
+  } catch (e) {}
+}, 250);
+
 </body>
 </html>
